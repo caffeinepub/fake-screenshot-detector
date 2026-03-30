@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GeistMono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --background: 0.1 0.018 265;
+    --foreground: 0.92 0.015 195;
+    --card: 0.13 0.022 265;
+    --card-foreground: 0.92 0.015 195;
+    --popover: 0.15 0.02 265;
+    --popover-foreground: 0.92 0.015 195;
+    --primary: 0.82 0.16 195;
+    --primary-foreground: 0.1 0.018 265;
+    --secondary: 0.18 0.025 265;
+    --secondary-foreground: 0.82 0.16 195;
+    --muted: 0.18 0.02 265;
+    --muted-foreground: 0.55 0.05 200;
+    --accent: 0.75 0.22 145;
+    --accent-foreground: 0.1 0.018 265;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.25 0.03 265;
+    --input: 0.2 0.025 265;
+    --ring: 0.82 0.16 195;
+    --success: 0.75 0.22 145;
+    --warning: 0.82 0.18 85;
+    --chart-1: 0.82 0.16 195;
+    --chart-2: 0.75 0.22 145;
+    --chart-3: 0.82 0.18 85;
+    --chart-4: 0.62 0.22 25;
+    --chart-5: 0.68 0.2 300;
+    --sidebar: 0.12 0.02 265;
+    --sidebar-foreground: 0.92 0.015 195;
+    --sidebar-primary: 0.82 0.16 195;
+    --sidebar-primary-foreground: 0.1 0.018 265;
+    --sidebar-accent: 0.18 0.025 265;
+    --sidebar-accent-foreground: 0.82 0.16 195;
+    --sidebar-border: 0.25 0.03 265;
+    --sidebar-ring: 0.82 0.16 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "BricolageGrotesque", sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: oklch(0.13 0.022 265);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.3 0.04 265);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.82 0.16 195 / 0.5);
+  }
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px oklch(0.82 0.16 195 / 0.3), 0 0 40px
+    oklch(0.82 0.16 195 / 0.1);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px oklch(0.75 0.22 145 / 0.3), 0 0 40px
+    oklch(0.75 0.22 145 / 0.1);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px oklch(0.62 0.22 25 / 0.3), 0 0 40px
+    oklch(0.62 0.22 25 / 0.1);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 20px oklch(0.82 0.18 85 / 0.3), 0 0 40px
+    oklch(0.82 0.18 85 / 0.1);
+}
+
+.scanline {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0.82 0.16 195 / 0.015) 2px,
+    oklch(0.82 0.16 195 / 0.015) 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
